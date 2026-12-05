@@ -29,6 +29,46 @@ export default function WorksPage() {
             </p>
           </div>
 
+          <section
+            id="book-illustrations"
+            aria-labelledby="book-illustrations-title"
+            className="mb-12 scroll-mt-24 border-y border-soft py-7"
+          >
+            <h2 id="book-illustrations-title" className="font-serif text-3xl text-heading">
+              Книжная графика
+            </h2>
+            <p className="mt-2 text-muted-foreground">
+              Иллюстрации Льва Авксентьевича Овчинникова, известные по опубликованным репродукциям.
+            </p>
+            <ul className="mt-5 grid gap-4 md:grid-cols-2">
+              <li className="border border-soft bg-card p-5">
+                <h3 className="font-serif text-2xl text-heading">Иллюстрация к сказке «Конёк-Горбунок»</h3>
+                <p className="mt-2 text-foreground">
+                  Летящий конёк со всадником под звёздами и месяцем. В пособии иллюстрация
+                  подписана именем Л. Овчинникова (рис. 24).
+                </p>
+              </li>
+              <li className="border border-soft bg-card p-5">
+                <h3 className="font-serif text-2xl text-heading">Иллюстрация к сказке «Репка»</h3>
+                <p className="mt-2 text-foreground">
+                  На той же странице воспроизведена иллюстрация Л. Овчинникова к «Репке» (рис. 25).
+                </p>
+              </li>
+            </ul>
+            <p className="mt-5 text-sm text-muted-foreground">
+              Источник: Л. П. Постоногова. Уроки изобразительного искусства в первом классе.
+              Уфа, 1985. С. 45, рис. 24–25.{" "}
+              <a className="underline underline-offset-4" href="https://pubsrv.uraic.ru/ECD/DX/0007625.pdf#page=48">
+                Посмотреть репродукции в издании
+              </a>.
+            </p>
+            <p className="mt-2 text-sm text-muted-foreground">
+              1985 год относится к изданию, а не к созданию работ. Для «Конька-Горбунка»
+              соответствие конкретному листу минской выставки, оттиску 1967 года и открыткам
+              издательства «Аврора» не установлено.
+            </p>
+          </section>
+
           <WorksCatalog works={works} />
         </div>
       </main>
