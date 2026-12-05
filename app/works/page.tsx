@@ -51,13 +51,14 @@ export default function WorksPage() {
               <li className="border border-soft bg-card p-5">
                 <h3 className="font-serif text-2xl text-heading">Иллюстрация к сказке «Репка»</h3>
                 <p className="mt-2 text-foreground">
-                  На той же странице воспроизведена иллюстрация Л. Овчинникова к «Репке» (рис. 25).
+                  Крупная репка в центре, вокруг неё стилизованные растения и маленькие фигуры.
+                  В пособии иллюстрация подписана именем Л. Овчинникова (рис. 25).
                 </p>
               </li>
             </ul>
             <p className="mt-5 text-sm text-muted-foreground">
               Источник: Л. П. Постоногова. Уроки изобразительного искусства в первом классе.
-              Уфа, 1985. С. 45, рис. 24–25.{" "}
+              Уфа, 1985. С. 46, рис. 24–25.{" "}
               <a className="underline underline-offset-4" href="https://pubsrv.uraic.ru/ECD/DX/0007625.pdf#page=48">
                 Посмотреть репродукции в издании
               </a>.
@@ -65,7 +66,10 @@ export default function WorksPage() {
             <p className="mt-2 text-sm text-muted-foreground">
               1985 год относится к изданию, а не к созданию работ. Для «Конька-Горбунка»
               соответствие конкретному листу минской выставки, оттиску 1967 года и открыткам
-              издательства «Аврора» не установлено.
+              издательства «Аврора» не установлено.{" "}
+              <a className="underline underline-offset-4" href="https://spbarchives.ru/infres/-/archive/cgali/R-450">
+                Фонд издательства «Аврора» в ЦГАЛИ Санкт-Петербурга
+              </a>.
             </p>
           </section>
 
