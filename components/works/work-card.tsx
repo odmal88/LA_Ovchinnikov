@@ -27,7 +27,7 @@ export function WorkCard({ work, className, priority = false }: WorkCardProps) {
         {hasImage ? (
           <Image
             src={work.imageThumb || work.imageFull || ""}
-            alt={work.title}
+            alt={work.editorialTitle || work.title}
             fill
             priority={priority}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
@@ -44,13 +44,20 @@ export function WorkCard({ work, className, priority = false }: WorkCardProps) {
 
       <div className="p-4">
         <h3 className="mb-2 font-serif text-[14px] font-normal text-heading line-clamp-2 transition-colors group-hover:text-primary">
-          {work.title}
+          {work.editorialTitle || work.title}
         </h3>
+        {work.titleNote && (
+          <p className="mb-1 text-xs text-muted-foreground">
+            {work.editorialTitle ? work.title + " · название редакции" : work.titleNote}
+          </p>
+        )}
 
         <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] italic text-primary">
           {work.date && <span>{work.date}</span>}
-          {!work.date && work.period && <span>{periodLabels[work.period]}</span>}
-          {work.technique && <span>{techniqueLabels[work.technique]}</span>}
+          {!work.motif && !work.date && work.period && <span>{periodLabels[work.period]}</span>}
+          {(!work.motif || work.technique !== "unknown") && (
+            <span>{techniqueLabels[work.technique]}</span>
+          )}
         </div>
       </div>
     </Link>

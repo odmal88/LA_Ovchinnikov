@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { Header, Footer } from "@/components/layout";
 import { WorksCatalog } from "@/components/works";
-import { getPublicWorks } from "@/lib/data/works";
-import { extraWorks } from "@/lib/data/works-extra";
-import { archiveWorks } from "@/lib/data/works-archive";
+import Link from "next/link";
+import { publicWorks, publicMotifWorks, motifs } from "@/lib/data/catalog";
 import { worksPageContent } from "@/lib/data/site-config";
 
 export const metadata: Metadata = {
@@ -12,9 +11,6 @@ export const metadata: Metadata = {
 };
 
 export default function WorksPage() {
-  const works = [...getPublicWorks(), ...extraWorks.filter((work) => work.isPublic),
-    ...archiveWorks.filter((work) => work.isPublic)];
-
   return (
     <>
       <Header />
@@ -27,6 +23,12 @@ export default function WorksPage() {
             <p className="text-lg text-muted-foreground max-w-2xl">
               {worksPageContent.description}
             </p>
+            <Link
+              href="/works/motifs"
+              className="mt-5 inline-block text-primary underline underline-offset-4 hover:text-foreground"
+            >
+              Повторяющиеся мотивы · {publicMotifWorks.length} работ по {motifs.length} мотивам →
+            </Link>
           </div>
 
           <section
@@ -73,7 +75,7 @@ export default function WorksPage() {
             </p>
           </section>
 
-          <WorksCatalog works={works} />
+          <WorksCatalog works={publicWorks} />
         </div>
       </main>
       <Footer />

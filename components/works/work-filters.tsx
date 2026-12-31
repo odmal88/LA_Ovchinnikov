@@ -62,7 +62,8 @@ export function WorkFilters({ filters, onFiltersChange }: WorkFiltersProps) {
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
         <Input
           type="search"
-          placeholder="Поиск по названию..."
+          aria-label="Поиск по каталогу"
+          placeholder="Название, мотив, фраза или номер"
           className="pl-10"
           value={filters.search}
           onChange={(e) =>

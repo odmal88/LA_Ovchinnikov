@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import type { Work } from "@/lib/types";
+import { motifAnchor } from "@/lib/data/catalog";
 import {
   periodLabels,
   genreLabels,
@@ -24,7 +25,7 @@ export function WorkDetail({ work }: WorkDetailProps) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
       <div>
-        <ImageZoom src={work.imageFull} alt={work.title} className="w-full" />
+        <ImageZoom src={work.imageFull} alt={work.editorialTitle || work.title} className="w-full" />
       </div>
 
       <div>
@@ -44,14 +45,37 @@ export function WorkDetail({ work }: WorkDetailProps) {
           {work.title}
         </h1>
 
+        {work.titleNote && (
+          <p className="mb-3 text-muted-foreground">
+            {work.titleNote}{work.editorialTitle && " — «" + work.editorialTitle + "»"}
+          </p>
+        )}
+        {work.alternateTitle && (
+          <p className="mb-3 text-muted-foreground">Другое название — «{work.alternateTitle}»</p>
+        )}
         <p className="text-lg text-muted-foreground mb-6">{work.artist}</p>
 
         <div className="space-y-4 mb-8">
-          <MetaRow label="Дата" value={work.date || periodLabels[work.period]} />
-          <MetaRow label="Техника" value={techniqueLabels[work.technique]} />
+          {(!work.motif || work.date) && (
+            <MetaRow label="Дата" value={work.date || periodLabels[work.period]} />
+          )}
+          {(!work.motif || work.technique !== "unknown") && (
+            <MetaRow label="Техника" value={techniqueLabels[work.technique]} />
+          )}
           {work.material && <MetaRow label="Материал" value={work.material} />}
           {work.dimensions && <MetaRow label="Размер" value={work.dimensions} />}
           <MetaRow label="Жанр" value={genreLabels[work.genre]} />
+          {work.motif && (
+            <div className="flex flex-col sm:flex-row sm:gap-4 text-sm">
+              <span className="font-medium min-w-[100px]">Мотив</span>
+              <Link
+                href={"/works/motifs/#" + motifAnchor(work.motif)}
+                className="text-primary underline underline-offset-4 hover:text-foreground"
+              >
+                {work.motif}
+              </Link>
+            </div>
+          )}
           {work.place && <MetaRow label="Место" value={work.place} />}
         </div>
 
@@ -63,11 +87,11 @@ export function WorkDetail({ work }: WorkDetailProps) {
                 {work.descriptionShort}
               </p>
             )}
-            {work.descriptionFull && (
-              <p className="text-muted-foreground leading-relaxed">
-                {work.descriptionFull}
+            {work.descriptionFull?.split(/\n\n+/).map((paragraph, index) => (
+              <p key={index} className="text-muted-foreground leading-relaxed">
+                {paragraph}
               </p>
-            )}
+            ))}
           </div>
         )}
 

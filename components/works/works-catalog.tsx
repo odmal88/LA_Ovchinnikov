@@ -19,7 +19,8 @@ export function WorksCatalog({ works }: WorksCatalogProps) {
   });
 
   const filteredWorks = useMemo(() => {
-    const searchLower = filters.search.toLowerCase().trim();
+    const normalize = (text: string) => text.toLowerCase().replace(/ё/g, "е");
+    const searchLower = normalize(filters.search.trim());
 
     return works.filter((work) => {
       if (filters.period !== "all" && work.period !== filters.period) {
@@ -32,10 +33,15 @@ export function WorksCatalog({ works }: WorksCatalogProps) {
         return false;
       }
       if (searchLower) {
-        return (
-          work.title.toLowerCase().includes(searchLower) ||
-          work.descriptionShort?.toLowerCase().includes(searchLower)
-        );
+        return [
+          work.id,
+          work.title,
+          work.editorialTitle,
+          work.alternateTitle,
+          work.motif,
+          work.descriptionShort,
+          work.descriptionFull,
+        ].some((value) => value && normalize(value).includes(searchLower));
       }
       return true;
     });

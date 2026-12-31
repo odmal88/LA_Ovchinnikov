@@ -65,6 +65,10 @@ export interface Work {
   artist: string;
   title: string;
   titleOriginal?: string;
+  editorialTitle?: string;
+  titleNote?: string;
+  alternateTitle?: string;
+  motif?: string;
   date?: string;
   period: Period;
   technique: Technique;

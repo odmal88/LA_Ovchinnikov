@@ -2,27 +2,19 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Header, Footer } from "@/components/layout";
 import { WorkDetail } from "@/components/works/work-detail";
-import { getPublicWorks } from "@/lib/data/works";
-import { extraWorks } from "@/lib/data/works-extra";
-import { archiveWorks } from "@/lib/data/works-archive";
+import { publicWorks } from "@/lib/data/catalog";
 import { siteConfig } from "@/lib/data/site-config";
 
 interface WorkPageProps {
   params: Promise<{ slug: string }>;
 }
 
-function getAllPublicWorks() {
-  return [...getPublicWorks(), ...extraWorks.filter((work) => work.isPublic),
-    ...archiveWorks.filter((work) => work.isPublic)];
-}
-
 function findWorkBySlug(slug: string) {
-  return getAllPublicWorks().find((work) => work.slug === slug);
+  return publicWorks.find((work) => work.slug === slug);
 }
 
 export async function generateStaticParams() {
-  const works = getAllPublicWorks();
-  return works.map((work) => ({
+  return publicWorks.map((work) => ({
     slug: work.slug,
   }));
 }
@@ -40,7 +32,9 @@ export async function generateMetadata({
   }
 
   return {
-    title: work.title,
+    title: work.editorialTitle
+      ? work.title + " · " + work.editorialTitle + " (ред.)"
+      : work.title,
     description:
       work.descriptionShort ||
       `${work.title} — произведение ${siteConfig.artistName}`,
