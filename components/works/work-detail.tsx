@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import type { Work } from "@/lib/types";
-import { workTrails } from "@/lib/data/catalog";
-import { motifUrl } from "@/lib/motif-links";
+import { publicWorks, workTrails } from "@/lib/data/catalog";
+import { artworkUrl, motifUrl } from "@/lib/motif-links";
 import {
   periodLabels,
   genreLabels,
@@ -18,6 +18,7 @@ interface WorkDetailProps {
 
 export function WorkDetail({ work }: WorkDetailProps) {
   const trails = workTrails(work);
+  const otherPhoto = work.otherPhoto && publicWorks.find((item) => item.id === work.otherPhoto);
   const view = work.inscriptionView;
   const source = view && work.imageDetails?.[view.detailIndex];
   const hasArchiveInfo =
@@ -50,6 +51,14 @@ export function WorkDetail({ work }: WorkDetailProps) {
         )}
         {work.alternateTitle && (
           <p className="mb-3 text-muted-foreground">Другое название — «{work.alternateTitle}»</p>
+        )}
+        {otherPhoto && (
+          <p className="mb-3 text-sm text-muted-foreground">
+            В каталоге есть{" "}
+            <Link href={artworkUrl(otherPhoto.slug)} className="text-primary underline underline-offset-4">
+              другая фотография этой же работы ({otherPhoto.id})
+            </Link>.
+          </p>
         )}
         <p className="text-lg text-muted-foreground mb-6">{work.artist}</p>
 
@@ -101,7 +110,9 @@ export function WorkDetail({ work }: WorkDetailProps) {
             <h2 className="font-medium text-foreground mb-3">Архивные сведения</h2>
             <div className="space-y-3 text-sm text-muted-foreground leading-relaxed">
               {work.signature && <p>{work.signature}</p>}
-              {work.provenance && <p>Собрание: {work.provenance}</p>}
+              {work.provenance && (
+                <p>{work.provenance.startsWith("Собрание ") ? work.provenance : "Собрание: " + work.provenance}</p>
+              )}
               {work.condition && <p>Состояние: {work.condition}</p>}
               {work.inscriptions?.length ? (
                 <ul className="list-disc pl-5 space-y-2">
@@ -113,16 +124,19 @@ export function WorkDetail({ work }: WorkDetailProps) {
               {view && source && (
                 <details>
                   <summary className="cursor-pointer py-2 text-primary underline underline-offset-4">
-                    Посмотреть надпись на обороте
+                    {view.second ? "Посмотреть обе надписи на обороте" : "Посмотреть надпись на обороте"}
                   </summary>
-                  <svg
-                    className="my-2 block w-full"
-                    viewBox={view.viewBox}
-                    role="img"
-                    aria-label={`Надпись на обороте картины «${work.title}»`}
-                  >
-                    <image href={source} width={view.width} height={view.height} transform={`rotate(${view.rotation})`} />
-                  </svg>
+                  {[view, view.second].map((crop, index) => crop && (
+                    <svg
+                      key={crop.viewBox}
+                      className="my-2 block w-full"
+                      viewBox={crop.viewBox}
+                      role="img"
+                      aria-label={`Надпись на обороте картины «${work.title}», фрагмент ${index + 1}`}
+                    >
+                      <image href={source} width={view.width} height={view.height} transform={`rotate(${crop.rotation})`} />
+                    </svg>
+                  ))}
                   <a href={source} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">
                     Открыть фотографию целиком
                   </a>

@@ -83,6 +83,7 @@ export interface Work {
   imageFull?: string;
   imageThumb?: string;
   imageDetails?: string[];
+  otherPhoto?: string; // Номер другой съёмки той же работы
   // Фрагмент проверенной фотографии надписи. Координаты viewBox заданы после поворота.
   inscriptionView?: {
     detailIndex: number;
@@ -90,6 +91,7 @@ export interface Work {
     height: number;
     rotation: 0 | 90 | 180 | 270;
     viewBox: string;
+    second?: { rotation: 0 | 90 | 180 | 270; viewBox: string };
   };
   signature?: string;
   inscriptions?: string[];
