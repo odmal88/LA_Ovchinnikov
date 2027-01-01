@@ -18,11 +18,13 @@ interface WorkDetailProps {
 
 export function WorkDetail({ work }: WorkDetailProps) {
   const trails = workTrails(work);
+  const view = work.inscriptionView;
+  const source = view && work.imageDetails?.[view.detailIndex];
   const hasArchiveInfo =
     Boolean(work.signature) ||
     Boolean(work.provenance) ||
     Boolean(work.condition) ||
-    Boolean(work.inscriptions?.length);
+    Boolean(work.inscriptions?.length || source);
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
@@ -108,6 +110,24 @@ export function WorkDetail({ work }: WorkDetailProps) {
                   ))}
                 </ul>
               ) : null}
+              {view && source && (
+                <details>
+                  <summary className="cursor-pointer py-2 text-primary underline underline-offset-4">
+                    Посмотреть надпись на обороте
+                  </summary>
+                  <svg
+                    className="my-2 block w-full"
+                    viewBox={view.viewBox}
+                    role="img"
+                    aria-label={`Надпись на обороте картины «${work.title}»`}
+                  >
+                    <image href={source} width={view.width} height={view.height} transform={`rotate(${view.rotation})`} />
+                  </svg>
+                  <a href={source} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">
+                    Открыть фотографию целиком
+                  </a>
+                </details>
+              )}
             </div>
           </div>
         )}
