@@ -68,7 +68,8 @@ export interface Work {
   editorialTitle?: string;
   titleNote?: string;
   alternateTitle?: string;
-  motif?: string;
+  motif?: string; // Исходная подборка первой публикации
+  motifs?: string[]; // Все связи в открытом каталоге
   date?: string;
   period: Period;
   technique: Technique;

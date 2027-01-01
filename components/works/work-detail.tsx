@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { Suspense } from "react";
 import type { Work } from "@/lib/types";
-import { motifAnchor } from "@/lib/data/catalog";
+import { workTrails } from "@/lib/data/catalog";
+import { motifUrl } from "@/lib/motif-links";
 import {
   periodLabels,
   genreLabels,
@@ -9,13 +10,14 @@ import {
   attributionStatusLabels,
 } from "@/lib/types";
 import { ImageZoom } from "./image-zoom";
-import { Button } from "@/components/ui/button";
+import { WorkTrail } from "./work-trail";
 
 interface WorkDetailProps {
   work: Work;
 }
 
 export function WorkDetail({ work }: WorkDetailProps) {
+  const trails = workTrails(work);
   const hasArchiveInfo =
     Boolean(work.signature) ||
     Boolean(work.provenance) ||
@@ -29,17 +31,11 @@ export function WorkDetail({ work }: WorkDetailProps) {
       </div>
 
       <div>
-        <Button
-          asChild
-          variant="ghost"
-          size="sm"
-          className="mb-6 -ml-2 text-muted-foreground hover:text-foreground"
-        >
-          <Link href="/works">
-            <ArrowLeft className="h-4 w-4 mr-2" />
-            Назад к каталогу
-          </Link>
-        </Button>
+        <div className="mb-6">
+          <Suspense fallback={<Link href="/works/" className="text-sm text-primary">← Назад к каталогу</Link>}>
+            <WorkTrail id={work.id} trails={trails} />
+          </Suspense>
+        </div>
 
         <h1 className="font-serif text-3xl md:text-4xl text-foreground mb-4 text-balance">
           {work.title}
@@ -65,15 +61,18 @@ export function WorkDetail({ work }: WorkDetailProps) {
           {work.material && <MetaRow label="Материал" value={work.material} />}
           {work.dimensions && <MetaRow label="Размер" value={work.dimensions} />}
           <MetaRow label="Жанр" value={genreLabels[work.genre]} />
-          {work.motif && (
-            <div className="flex flex-col sm:flex-row sm:gap-4 text-sm">
-              <span className="font-medium min-w-[100px]">Мотив</span>
-              <Link
-                href={"/works/motifs/#" + motifAnchor(work.motif)}
-                className="text-primary underline underline-offset-4 hover:text-foreground"
-              >
-                {work.motif}
-              </Link>
+          {trails.length > 0 && (
+            <div className="flex flex-col gap-1 text-sm sm:flex-row sm:gap-4">
+              <span className="min-w-[100px] font-medium">{trails.length === 1 ? "Мотив" : "Мотивы"}</span>
+              <ul className="flex flex-wrap gap-x-4 gap-y-2">
+                {trails.map(({ name, slug }) => (
+                  <li key={slug}>
+                    <Link href={motifUrl(slug)} className="inline-block py-1 text-primary underline underline-offset-4 hover:text-foreground sm:py-0">
+                      {name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
           {work.place && <MetaRow label="Место" value={work.place} />}

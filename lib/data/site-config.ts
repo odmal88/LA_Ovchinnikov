@@ -15,6 +15,7 @@ export const siteConfig: SiteConfig = {
 export const navigation = [
   { name: "Главная", href: "/" },
   { name: "Работы", href: "/works" },
+  { name: "Мотивы", href: "/works/motifs" },
   { name: "О художнике", href: "/about" },
   { name: "Биография", href: "/biography" },
   { name: "Выставки", href: "/exhibitions" },

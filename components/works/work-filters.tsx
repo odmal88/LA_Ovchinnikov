@@ -42,15 +42,20 @@ export interface WorkCatalogFilters {
   genre: string;
   technique: string;
   search: string;
+  topic: string;
 }
 
+export type ChapterOptions = { heading: string; names: string[] }[];
+
 interface WorkFiltersProps {
+  chapters: ChapterOptions;
   filters: WorkCatalogFilters;
   onFiltersChange: (filters: WorkCatalogFilters) => void;
 }
 
-export function WorkFilters({ filters, onFiltersChange }: WorkFiltersProps) {
+export function WorkFilters({ filters, onFiltersChange, chapters }: WorkFiltersProps) {
   const hasActiveFilters =
+    filters.topic !== "" ||
     filters.period !== "all" ||
     filters.genre !== "all" ||
     filters.technique !== "all" ||
@@ -73,6 +78,19 @@ export function WorkFilters({ filters, onFiltersChange }: WorkFiltersProps) {
       </div>
 
       <div className="flex flex-wrap gap-3">
+        <select
+          aria-label="Фильтр по мотиву"
+          className="h-9 w-full min-w-0 rounded-md border border-input bg-background px-3 text-sm text-foreground sm:w-64"
+          value={filters.topic}
+          onChange={(e) => onFiltersChange({ ...filters, topic: e.target.value })}
+        >
+          <option value="">Все мотивы</option>
+          {chapters.map(({ heading, names }) => (
+            <optgroup key={heading} label={heading}>
+              {names.map((name) => <option key={name} value={name}>{name}</option>)}
+            </optgroup>
+          ))}
+        </select>
         <Select
           value={filters.period}
           onValueChange={(value) =>
@@ -135,6 +153,7 @@ export function WorkFilters({ filters, onFiltersChange }: WorkFiltersProps) {
                 genre: "all",
                 technique: "all",
                 search: "",
+                topic: "",
               })
             }
             className="text-muted-foreground hover:text-foreground"

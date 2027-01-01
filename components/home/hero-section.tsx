@@ -30,6 +30,9 @@ export function HeroSection() {
                   <Link href="/about">О художнике</Link>
                 </Button>
               </div>
+              <Link href="/works/motifs/" className="mt-5 inline-flex items-center gap-2 text-sm text-primary underline underline-offset-4 hover:text-heading">
+                Смотреть по мотивам <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
             </div>
           </div>
           <div className="order-2">

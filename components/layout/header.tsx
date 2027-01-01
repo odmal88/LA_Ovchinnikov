@@ -18,6 +18,9 @@ export function Header() {
   const pathname = usePathname();
   const currentPath = normalizePath(pathname || "/");
 
+  const isCurrent = (href: string) => currentPath === normalizePath(href) ||
+    (href === "/works/motifs" && currentPath.startsWith("/works/motifs/"));
+
   return (
     <header className="sticky top-0 z-50">
       <div className="h-1 w-full bg-gold" />
@@ -38,9 +41,9 @@ export function Header() {
               </span>
             </Link>
 
-            <nav aria-label="Основная навигация" className="hidden items-center gap-8 md:flex">
+            <nav aria-label="Основная навигация" className="hidden items-center gap-5 lg:flex xl:gap-8">
               {navigation.map((item) => {
-                const isActive = currentPath === normalizePath(item.href);
+                const isActive = isCurrent(item.href);
 
                 return (
                   <Link
@@ -63,7 +66,7 @@ export function Header() {
             <Button
               variant="ghost"
               size="icon"
-              className="text-primary hover:text-heading md:hidden"
+              className="text-primary hover:text-heading lg:hidden"
               onClick={() => setIsMobileMenuOpen((value) => !value)}
               aria-label={isMobileMenuOpen ? "Закрыть меню" : "Открыть меню"}
               aria-expanded={isMobileMenuOpen}
@@ -77,11 +80,11 @@ export function Header() {
             <nav
               id="mobile-navigation"
               aria-label="Мобильная навигация"
-              className="border-t border-soft pb-4 pt-3 md:hidden"
+              className="border-t border-soft pb-4 pt-3 lg:hidden"
             >
               <div className="flex flex-col gap-1">
                 {navigation.map((item) => {
-                  const isActive = currentPath === normalizePath(item.href);
+                  const isActive = isCurrent(item.href);
 
                   return (
                     <Link

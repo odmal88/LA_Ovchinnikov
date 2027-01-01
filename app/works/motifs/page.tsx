@@ -1,61 +1,62 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Header, Footer } from "@/components/layout";
-import { WorkGrid } from "@/components/works/work-grid";
-import { motifAnchor, motifs, publicMotifWorks } from "@/lib/data/catalog";
+import { LegacyMotifLinks } from "@/components/works/legacy-motif-links";
+import { motifAnchor, motifChapters, motifGroups, publicWorks } from "@/lib/data/catalog";
+import { countWorks, countMotifs, motifUrl } from "@/lib/motif-links";
 
 export const metadata: Metadata = {
   title: "Повторяющиеся мотивы",
-  description: "Работы Льва Овчинникова, объединённые по мотивам. От маяков и молов до портретов и зимних пейзажей.",
+  description: "Весь каталог Льва Овчинникова в тематических подборках. От маяков и молов до автопортретов и натюрмортов.",
 };
 
 export default function MotifsPage() {
-  const groups = motifs.map((name) => ({
-    name,
-    anchor: motifAnchor(name),
-    works: publicMotifWorks.filter((work) => work.motif === name),
-  }));
-
   return (
     <>
       <Header />
-      <main className="pt-24 pb-16 md:pb-24">
-        <div className="container mx-auto px-4 md:px-6">
-          <div id="contents" className="scroll-mt-24">
-            <Link href="/works" className="text-sm text-primary hover:underline">
-              ← Все работы
-            </Link>
-            <h1 className="mt-5 font-serif text-4xl md:text-5xl text-heading">
-              Повторяющиеся мотивы
-            </h1>
-            <p className="mt-3 text-lg text-muted-foreground">
-              {publicMotifWorks.length} работ Льва Овчинникова · {groups.length} мотивов
-            </p>
-            <nav aria-label="Выбрать мотив" className="my-8 border-y border-soft py-6">
-              <ol className="grid gap-x-8 gap-y-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                {groups.map(({ name, anchor, works }) => (
-                  <li key={name}>
-                    <a
-                      className="flex items-baseline justify-between gap-2 py-2 text-primary hover:underline underline-offset-4"
-                      href={"#" + anchor}
-                    >
+      <main id="contents" className="container mx-auto scroll-mt-24 px-4 py-10 md:px-6 md:py-14">
+        <LegacyMotifLinks />
+        <Link href="/works/" className="text-sm text-primary hover:underline">← Все работы</Link>
+        <h1 className="mt-4 text-balance font-serif text-4xl text-heading md:text-5xl">
+          Повторяющиеся мотивы
+        </h1>
+        <p className="mt-4 text-lg text-foreground">
+          {countWorks(publicWorks.length)} · {countMotifs(motifGroups.length)}
+        </p>
+        <p className="mt-2 max-w-2xl text-base text-foreground">
+          Одна картина может встретиться в нескольких подборках. Так, от рыбацких шхун у маяка можно перейти к другим маякам или проследить, как художник пишет мачты и снасти.
+        </p>
+        <nav aria-label="Разделы мотивов" className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-y border-soft py-4 text-sm lg:hidden">
+          {motifChapters.map(({ heading }, i) => (
+            <a key={heading} href={"#section-" + i} className="py-1 text-primary underline underline-offset-4">{heading}</a>
+          ))}
+        </nav>
+        <div className="mt-10 grid items-start gap-x-9 gap-y-12 md:grid-cols-2 xl:grid-cols-3">
+          {motifChapters.map(({ heading, groups }, i) => (
+            <section key={heading} id={"section-" + i} className="scroll-mt-24" aria-labelledby={"title-" + i}>
+              <h2 id={"title-" + i} className="mb-4 text-2xl text-heading">{heading}</h2>
+              <div className="mb-3 flex gap-2">
+                {groups.map(({ preview, name, slug }) => preview?.imageThumb && (
+                  <Link key={slug} href={motifUrl(slug)} prefetch={false}
+                    aria-label={name} title={name}
+                    className="relative aspect-square min-w-0 flex-1 bg-card hover:outline hover:outline-primary">
+                    <Image src={preview.imageThumb} alt="" fill sizes="(min-width: 1280px) 11vw, (min-width: 768px) 16vw, 30vw" className="object-contain" />
+                  </Link>
+                ))}
+              </div>
+              <ul className="divide-y divide-soft">
+                {groups.map(({ name, slug, works }) => (
+                  <li key={slug}>
+                    <Link id={motifAnchor(name)} data-motif-link="" href={motifUrl(slug)} prefetch={false}
+                      className="flex min-h-11 scroll-mt-24 items-center justify-between gap-3 py-2 text-base text-foreground underline-offset-4 hover:underline">
                       {name}
-                      <span className="text-xs tabular-nums text-muted-foreground">{works.length}</span>
-                    </a>
+                      <span className="text-sm tabular-nums text-primary">{works.length}</span>
+                    </Link>
                   </li>
                 ))}
-              </ol>
-            </nav>
-          </div>
-          {groups.map(({ name, anchor, works }) => (
-            <section id={anchor} key={name} className="scroll-mt-24 mt-12" aria-labelledby={anchor + "-title"}>
-              <div className="flex flex-wrap items-baseline justify-between gap-3 mb-5">
-                <h2 id={anchor + "-title"} className="font-serif text-3xl text-heading">{name}</h2>
-                <a className="text-sm text-primary hover:underline" href="#contents">
-                  К списку мотивов ↑
-                </a>
-              </div>
-              <WorkGrid works={works} />
+              </ul>
+              <a href="#contents" className="mt-3 inline-block py-2 text-sm text-primary hover:underline md:hidden">К разделам ↑</a>
             </section>
           ))}
         </div>
